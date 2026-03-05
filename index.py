@@ -2,9 +2,6 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# ===============================
-# 1. Revisión inicial del dataset
-# ===============================
 
 # Cargar archivo
 datos = pd.read_csv("living (6).csv", encoding="latin1")
@@ -18,9 +15,7 @@ print(datos.info())
 print("\nEstadísticas descriptivas:")
 print(datos.describe())
 
-# ===============================
 # Limpieza de datos
-# ===============================
 
 datos2 = datos.copy()
 
@@ -28,9 +23,9 @@ datos2 = datos.copy()
 datos2["Cost of living, 2017"] = pd.to_numeric(datos2["Cost of living, 2017"], errors='coerce')
 datos2["Global rank"] = pd.to_numeric(datos2["Global rank"], errors='coerce')
 
-# ===============================
+
 # RESPUESTAS
-# ===============================
+
 
 print("\n===== RESPUESTAS =====")
 
@@ -59,9 +54,8 @@ if not peru.empty:
 else:
     print("Perú no encontrado en el dataset")
 
-# ===============================
-# 2. VISUALIZACIONES
-# ===============================
+# 2. GRAFICOS
+
 
 # Top 10 países con mayor costo de vida
 top10_altos = datos2.sort_values(by="Cost of living, 2017", ascending=False).head(10)
